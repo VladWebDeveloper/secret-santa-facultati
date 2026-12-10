@@ -20,6 +20,8 @@ Aplicație web pentru **Secret Santa exclusiv pentru membrii Senatului Studențe
 
 **Buget recomandat per cadou: aproximativ 300 MDL.**
 
+Termenul de înscriere: **sâmbătă, 12 decembrie 2026, ora 23:00** (ora Chișinăului).
+
 Schimbul de cadouri: **16 decembrie 2026, 13:00–16:00** (ora Chișinăului).
 
 ## Ce poate face un organizator
