@@ -164,9 +164,6 @@ function render(){
     setText('save-profile',state.profile?'Salvează modificările →':'Confirmă înscrierea →');
     setValue('full-name',state.profile?.full_name);
     $('full-name').disabled=!!state.profile&&(!s.registration_open||s.draw_done);
-    show('senate-invite-field',!state.profile);
-    $('senate-invite').required=!state.profile&&!DEMO;
-    setValue('senate-invite','');
     setValue('wishlist',state.profile?.wishlist);
     setValue('avoid',state.profile?.avoid_gifts);
     $('consent').checked=!!state.profile;
@@ -225,7 +222,6 @@ function profileInput() {
   };
   if(values.p_full_name.length<3||values.p_university.length<2||values.p_faculty.length<2||values.p_wishlist.length<4)
     throw Error('Completează numele și cel puțin o dorință.');
-  if(!DEMO&&!state.profile&&!$('senate-invite').value.trim()) throw Error('Introdu codul de invitație Senat.');
   if(!$('consent').checked) throw Error('Este necesar acordul pentru participare.');
   return values;
 }
@@ -291,7 +287,7 @@ async function saveProfile(event){
     }
     demoSave();
   }else{
-    const {error}=await state.client.rpc('save_senate_profile',{p_full_name:values.p_full_name,p_wishlist:values.p_wishlist,p_avoid_gifts:values.p_avoid_gifts,p_invite:$('senate-invite').value.trim()});
+    const {error}=await state.client.rpc('save_senate_profile',{p_full_name:values.p_full_name,p_wishlist:values.p_wishlist,p_avoid_gifts:values.p_avoid_gifts});
     if(error) throw error;
   }
   await load();
