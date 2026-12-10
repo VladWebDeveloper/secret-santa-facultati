@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 const STORAGE_KEY = 'secret-santa-campus-demo-v1';
 const STATUS_DEFAULTS = { name: 'Secret Santa Senat ASEM', registration_open: true, draw_done: false,
-  budget_min: 100, exchange_at: null, exchange_place: '', participant_count: 0 };
+  budget_min: 300, exchange_at: '2026-12-16T11:00:00Z', exchange_end_at: '2026-12-16T14:00:00Z', exchange_place: '', participant_count: 0 };
 const state = { client: null, user: null, profile: null, status: {...STATUS_DEFAULTS},
   assignment: null, isAdmin: false, attendees: [] };
 let demo = null;
@@ -145,7 +145,9 @@ function render(){
   $('send-code').disabled=!connectionReady||authBusy;
   show('sign-out-unregistered',signedIn&&!state.profile);
   show('event-details',!!(s.exchange_at||s.exchange_place));
-  setText('event-details',[s.exchange_at?formatDateTime(s.exchange_at):'',s.exchange_place].filter(Boolean).join(' · '));
+  const eventTime=v=>new Intl.DateTimeFormat('ro-MD',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Chisinau'}).format(new Date(v));
+  const timeRange=s.exchange_at?(s.exchange_end_at?eventTime(s.exchange_at)+'–'+eventTime(s.exchange_end_at):eventTime(s.exchange_at)):'';
+  setText('event-details',[timeRange,s.exchange_place].filter(Boolean).join(' · '));
   show('auth-form',!signedIn);
   show('profile-form',signedIn && (!!state.profile||!!s.registration_open));
   show('registration-closed',!s.registration_open && !state.profile);
@@ -189,6 +191,7 @@ function render(){
   }
   if(state.isAdmin){
     setValue('exchange-at',toLocalInput(s.exchange_at));
+    setValue('exchange-end-at',toLocalInput(s.exchange_end_at));
     setValue('exchange-place',s.exchange_place);
     $('registration-open').checked=s.registration_open;
     $('registration-open').disabled=s.draw_done;
@@ -309,9 +312,10 @@ async function changeGiftReady(){
   toast(checked?'Felicitări! Cadoul este marcat ca pregătit. 🎁':'Marcajul a fost actualizat.');
 }
 async function saveSettings(){
-  const s={p_registration_open:$('registration-open').checked,p_exchange_at:toISO($('exchange-at').value),p_exchange_place:$('exchange-place').value.trim()};
+  const s={p_registration_open:$('registration-open').checked,p_exchange_at:toISO($('exchange-at').value),p_exchange_end_at:toISO($('exchange-end-at').value),p_exchange_place:$('exchange-place').value.trim()};
+  if(s.p_exchange_end_at&&(!s.p_exchange_at||new Date(s.p_exchange_end_at)<=new Date(s.p_exchange_at)))throw Error('Ora de final trebuie să fie după ora de început.');
   if(DEMO){if(demo.status.draw_done&&s.p_registration_open)throw Error('Nu poți redeschide după extragere.');
-    Object.assign(demo.status,{registration_open:s.p_registration_open,exchange_at:s.p_exchange_at,exchange_place:s.p_exchange_place});demoSave();}
+    Object.assign(demo.status,{registration_open:s.p_registration_open,exchange_at:s.p_exchange_at,exchange_end_at:s.p_exchange_end_at,exchange_place:s.p_exchange_place});demoSave();}
   else{const {error}=await state.client.rpc('configure_santa_event',s);if(error) throw error;}
   await load();
   toast('Detaliile evenimentului au fost actualizate.');
