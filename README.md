@@ -1,6 +1,6 @@
-# 🎁 Secret Santa Campus — ASEM 2026
+# 🎁 Secret Santa Senat ASEM — 2026
 
-Aplicație web pentru **Secret Santa între facultăți**, organizat de comunitatea studențească. Interfață în limba română, optimizată pentru mobil și desktop.
+Aplicație web pentru **Secret Santa exclusiv pentru membrii Senatului Studențesc ASEM**. Interfață în limba română, optimizată pentru mobil și desktop.
 
 ## Linkuri
 
@@ -10,12 +10,12 @@ Aplicație web pentru **Secret Santa între facultăți**, organizat de comunita
 
 **Notă despre adresă:** aplicația este găzduită independent prin GitHub Pages în organizația VladWebDeveloper. Adresa veche, https://alvitravel.md/secret-santa-facultati/, redirecționează către site-ul nou. Codul principal AlviTravel nu a fost modificat. La 10 decembrie 2026, backend-ul a fost înlocuit cu un proiect Supabase nou, fără migrarea datelor vechi, care nu erau accesibile.
 
-## Ce poate face un student
+## Ce poate face un membru al Senatului
 
 1. Creează un cont cu email + parolă de cel puțin 8 caractere (sau se autentifică într-un cont existent).
-2. Își completează numele, universitatea, facultatea, wishlistul și eventual cadourile de evitat.
+2. Își completează numele, codul de invitație primit de la organizatori, wishlistul și eventual cadourile de evitat. Codul este verificat pe server, nu doar în browser.
 3. Poate edita datele până la închiderea înscrierilor; după închidere poate edita doar wishlistul.
-4. După extragere, vede numai persoana extrasă, facultatea și dorințele acesteia.
+4. După extragere, vede numai persoana extrasă și dorințele acesteia.
 5. Poate marca acel cadou drept pregătit.
 
 **Valoare minimă obligatorie a cadoului: 100 MDL.**
@@ -32,7 +32,7 @@ După crearea contului, organizatorul introduce **codul privat de organizator** 
 
 ## Reguli de repartizare
 
-La extragere, fiecare student devine o singură dată Secret Santa pentru un alt student și primește o singură dată un cadou. Nu există autoatribuiri sau destinatari dublați. Algoritmul maximizează perechile între facultăți diferite. Dacă o facultate are mai mult de jumătate din participanți, unele perechi din aceeași facultate sunt inevitabile.
+La extragere, fiecare membru devine o singură dată Secret Santa pentru un alt membru și primește o singură dată un cadou. Nu există autoatribuiri sau destinatari dublați. Toți participanții aparțin aceleiași organizații; repartizarea este aleatorie.
 
 Extragerea este executată **atomic în PostgreSQL**, nu separat în fiecare browser. Numele persoanelor extrase sunt afișate individual, doar după finalizarea extragerii.
 
@@ -56,7 +56,8 @@ Structura:
 - `config.js`: URL Supabase și publishable key
 - `supabase/schema.sql`: schema, RLS, funcțiile de bază
 - `supabase/organizer-tools.sql`: acces organizator și moderare (conține **doar hash-ul** codului privat)
-- `demo.html`: versiune independentă, date fictive în browser. **Nu înregistrați studenți reali în demo.**
+- `supabase/senate-only.sql`: migrare obligatorie pentru ediția Senatului; generează codul de invitație la prima instalare. Codul se distribuie doar membrilor.
+- `demo.html`: versiune demonstrativă cu date fictive; nu se utilizează pentru înscrieri reale.
 - `tests/draw.test.mjs`: teste ale algoritmului de repartizare
 
 Pentru o nouă ediție, creează un nou eveniment / proiect; **nu reseta repartizările în timpul evenimentului**.
@@ -67,4 +68,4 @@ npm test
 
 ## Confidențialitate
 
-Numele, emailurile, facultățile și preferințele sunt date cu caracter personal. Coordonați informarea participanților, accesul organizatorilor, păstrarea și ștergerea lor conform regulilor aplicabile. Nu divulgați codul de organizator și nici exporturile CSV în spații publice.
+Numele, emailurile și preferințele sunt date cu caracter personal. Coordonați informarea participanților, accesul organizatorilor, păstrarea și ștergerea lor conform regulilor aplicabile. Nu divulgați codul de organizator și nici exporturile CSV în spații publice.
