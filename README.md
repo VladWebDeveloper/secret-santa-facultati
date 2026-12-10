@@ -6,9 +6,9 @@ Aplicație web pentru **Secret Santa între facultăți**, organizat de comunita
 
 - **Aplicație:** https://vladwebdeveloper.github.io/secret-santa-facultati/
 - **Cod sursă:** https://github.com/VladWebDeveloper/secret-santa-facultati
-- **Backend separat:** Supabase, proiect *Secret Santa Campus 2026* (referință `mqmqtqvjlhbfrbadxbux`).
+- **Backend separat:** Supabase, proiect *Secret Santa Campus 2026* (referință `qzbovqkbjbvycxkoqsmd`).
 
-**Notă despre adresă:** aplicația este găzduită independent prin GitHub Pages în organizația VladWebDeveloper. Adresa veche, https://alvitravel.md/secret-santa-facultati/, redirecționează către site-ul nou. Codul principal AlviTravel și proiectul Supabase nu au fost modificate.
+**Notă despre adresă:** aplicația este găzduită independent prin GitHub Pages în organizația VladWebDeveloper. Adresa veche, https://alvitravel.md/secret-santa-facultati/, redirecționează către site-ul nou. Codul principal AlviTravel nu a fost modificat. La 10 decembrie 2026, backend-ul a fost înlocuit cu un proiect Supabase nou, fără migrarea datelor vechi, care nu erau accesibile.
 
 ## Ce poate face un student
 
