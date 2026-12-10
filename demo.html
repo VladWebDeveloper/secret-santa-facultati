@@ -17,6 +17,9 @@
 
 /* Confidential organizer details */
 .admin-details{min-width:960px}.admin-details td{vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}.admin-details td:nth-child(1){min-width:170px}.admin-details td:nth-child(2),.admin-details td:nth-child(3){min-width:190px;max-width:340px}.admin-email{display:block;color:var(--muted);font-size:12px;margin-top:4px;overflow-wrap:anywhere}.admin-details td:nth-child(4){min-width:120px}
+
+/* Prominent enrollment deadline, responsive */
+.deadline-banner{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:15px 19px;max-width:530px;background:#f4cd80;color:#12382e;border:1px solid #ffe4a8;border-radius:12px;box-shadow:0 8px 24px #0002;line-height:1.25}.deadline-icon{font-size:28px;flex:none}.deadline-banner small{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.deadline-banner strong{display:block;font-size:clamp(18px,2.2vw,25px);font-weight:800;letter-spacing:-.025em}.form-header .deadline-banner{margin:15px 0 0;box-shadow:none;max-width:none}.form-header .deadline-banner strong{font-size:20px}@media(max-width:600px){.deadline-banner{padding:13px 14px;gap:10px}.deadline-banner strong{font-size:19px}.deadline-icon{font-size:24px}}
 </style>
 </head>
 <body>
@@ -46,7 +49,8 @@
           <h1>Un cadou mic.<br /><em>O bucurie</em> <span>mare.</span></h1>
           <p class="hero-sub">Magia sărbătorilor ne aduce împreună în Senatul Studențesc ASEM. Înscrie-te, scrie-ți dorințele și pregătește o surpriză pentru un coleg din Senat.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#inscriere" id="hero-join">Vreau să particip <span aria-hidden="true">↗</span></a><a href="#cum-functioneaza" class="btn btn-ghost">Descoperă cum funcționează <span aria-hidden="true">↓</span></a></div>
-          <div class="hero-pills"><span>🎁 Buget recomandat <b>~300 MDL</b></span><span>🔒 Extragere secretă</span><span>🎓 Exclusiv Senat ASEM</span><span>⏳ Înscrieri până la <b>12 dec., 23:00</b></span></div>
+          <div class="deadline-banner" role="note"><span class="deadline-icon" aria-hidden="true">⏳</span><div><small>Termen-limită de înscriere</small><strong>Sâmbătă, 12 decembrie · 23:00</strong></div></div>
+          <div class="hero-pills"><span>🎁 Buget recomandat <b>~300 MDL</b></span><span>🔒 Extragere secretă</span><span>🎓 Exclusiv Senat ASEM</span></div>
         </div>
         <div class="hero-art" aria-label="Cadou festiv ilustrat">
           <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
@@ -79,7 +83,7 @@
       <div class="shell join-layout">
         <div class="join-intro"><div class="kicker light">E RÂNDUL TĂU</div><h2>Hai să facem<br /><em>magie</em> împreună.</h2><p>Fă primul pas și poate chiar tu vei transforma ziua cuiva într-o amintire frumoasă.</p><div class="join-highlights"><span>✓ Participare gratuită</span><span>✓ Date personale protejate</span><span>✓ Cadou de aproximativ 300 MDL</span><span>✓ Exclusiv membrii Senatului Studențesc ASEM</span></div><div class="join-decor" aria-hidden="true">✻</div></div>
         <div class="form-panel" id="registration-panel">
-          <div class="form-header"><span class="form-tag">ÎNSCRIERE 2026</span><h3 id="form-title">Devino Secret Santa 🎅</h3><p id="form-subtitle">Doar câteva detalii și ești în joc.</p><p class="field-help"><strong>⏳ Termen de înscriere: sâmbătă, 12 decembrie 2026, ora 23:00.</strong></p></div>
+          <div class="form-header"><span class="form-tag">ÎNSCRIERE 2026</span><h3 id="form-title">Devino Secret Santa 🎅</h3><p id="form-subtitle">Doar câteva detalii și ești în joc.</p><div class="deadline-banner" role="note"><span class="deadline-icon" aria-hidden="true">⏳</span><div><small>Termen-limită de înscriere</small><strong>Sâmbătă, 12 decembrie · 23:00</strong></div></div></div>
           <p id="connection-message" class="field-help" role="status">Se verifică disponibilitatea înscrierilor…</p><button class="btn btn-outline-dark form-submit" id="retry-connection" type="button" hidden>Reîncearcă conectarea</button>
           <div id="auth-form">
             <label class="field-label" for="email">Adresa de email</label><input class="field" id="email" type="email" autocomplete="email" placeholder="nume@email.md" maxlength="254" />
