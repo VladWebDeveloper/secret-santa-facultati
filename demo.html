@@ -66,7 +66,7 @@
     <section id="cum-functioneaza" class="how-section section shell">
       <div class="section-heading"><div class="kicker">SIMPLU CA 1, 2, 3</div><h2>Trei pași până la <em>magie.</em></h2><p>Fără bilețele pierdute, fără confuzii — doar surprize frumoase.</p></div>
       <div class="step-grid">
-        <article class="step-card"><div class="step-icon pink">✎</div><span class="step-index">01 / ÎNSCRIE-TE</span><h3>Spune-ne cine ești</h3><p>Completează numele, adresa de email și codul de invitație primit în Senat. Fiecare membru se înscrie o singură dată.</p><span class="step-corner">↗</span></article>
+        <article class="step-card"><div class="step-icon pink">✎</div><span class="step-index">01 / ÎNSCRIE-TE</span><h3>Spune-ne cine ești</h3><p>Completează numele și adresa de email. Fiecare membru se înscrie o singură dată.</p><span class="step-corner">↗</span></article>
         <article class="step-card"><div class="step-icon mint">♡</div><span class="step-index">02 / WISHLIST</span><h3>Lasă un mic indiciu</h3><p>Scrie ce cadouri ți-ar plăcea și ce ai prefera să eviți. Îți poți modifica lista de dorințe oricând.</p><span class="step-corner">↗</span></article>
         <article class="step-card"><div class="step-icon yellow">✶</div><span class="step-index">03 / EXTRAGERE</span><h3>Descoperă persoana</h3><p>După închiderea înscrierilor, primești în cont numele persoanei pentru care pregătești cadoul, în secret.</p><span class="step-corner">↗</span></article>
       </div>
@@ -87,7 +87,6 @@
           </div>
           <form id="profile-form" hidden>
             <label class="field-label" for="full-name">Nume și prenume *</label><input class="field" id="full-name" required minlength="3" maxlength="90" placeholder="Ex. Andreea Popescu" autocomplete="name" />
-            <div id="senate-invite-field"><label class="field-label" for="senate-invite">Cod de invitație Senat *</label><input class="field" id="senate-invite" type="password" autocomplete="off" maxlength="120" placeholder="Codul primit de la organizatori" /><p class="field-help">Doar membrii Senatului Studențesc ASEM se pot înscrie.</p></div>
             <label class="field-label" for="wishlist">Lista mea de dorințe *</label><textarea class="field textarea" id="wishlist" required minlength="4" maxlength="1000" placeholder="Ex. O carte interesantă, o cană drăguță, ciocolată neagră, un joc de societate..."></textarea>
             <label class="field-label" for="avoid">Ce cadouri ai prefera să eviți? <span class="optional">opțional</span></label><textarea class="field textarea small" id="avoid" maxlength="600" placeholder="Ex. Nu consum produse cu lactoză, nu îmi plac lumânările parfumate..."></textarea>
             <label class="check-line"><input id="consent" type="checkbox" required /><span>Accept ca numele și preferințele mele să fie văzute doar de persoana care îmi oferă cadoul și de organizatori.</span></label>
@@ -292,9 +291,6 @@ function render(){
     setText('save-profile',state.profile?'Salvează modificările →':'Confirmă înscrierea →');
     setValue('full-name',state.profile?.full_name);
     $('full-name').disabled=!!state.profile&&(!s.registration_open||s.draw_done);
-    show('senate-invite-field',!state.profile);
-    $('senate-invite').required=!state.profile&&!DEMO;
-    setValue('senate-invite','');
     setValue('wishlist',state.profile?.wishlist);
     setValue('avoid',state.profile?.avoid_gifts);
     $('consent').checked=!!state.profile;
@@ -353,7 +349,6 @@ function profileInput() {
   };
   if(values.p_full_name.length<3||values.p_university.length<2||values.p_faculty.length<2||values.p_wishlist.length<4)
     throw Error('Completează numele și cel puțin o dorință.');
-  if(!DEMO&&!state.profile&&!$('senate-invite').value.trim()) throw Error('Introdu codul de invitație Senat.');
   if(!$('consent').checked) throw Error('Este necesar acordul pentru participare.');
   return values;
 }
@@ -419,7 +414,7 @@ async function saveProfile(event){
     }
     demoSave();
   }else{
-    const {error}=await state.client.rpc('save_senate_profile',{p_full_name:values.p_full_name,p_wishlist:values.p_wishlist,p_avoid_gifts:values.p_avoid_gifts,p_invite:$('senate-invite').value.trim()});
+    const {error}=await state.client.rpc('save_senate_profile',{p_full_name:values.p_full_name,p_wishlist:values.p_wishlist,p_avoid_gifts:values.p_avoid_gifts});
     if(error) throw error;
   }
   await load();
