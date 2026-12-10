@@ -43,7 +43,7 @@
           <h1>Un cadou mic.<br /><em>O bucurie</em> <span>mare.</span></h1>
           <p class="hero-sub">Magia sărbătorilor ne aduce împreună în Senatul Studențesc ASEM. Înscrie-te, scrie-ți dorințele și pregătește o surpriză pentru un coleg din Senat.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#inscriere" id="hero-join">Vreau să particip <span aria-hidden="true">↗</span></a><a href="#cum-functioneaza" class="btn btn-ghost">Descoperă cum funcționează <span aria-hidden="true">↓</span></a></div>
-          <div class="hero-pills"><span>🎁 Buget minim <b>100 MDL</b></span><span>🔒 Extragere secretă</span><span>🎓 Exclusiv Senat ASEM</span></div>
+          <div class="hero-pills"><span>🎁 Buget recomandat <b>~300 MDL</b></span><span>🔒 Extragere secretă</span><span>🎓 Exclusiv Senat ASEM</span></div>
         </div>
         <div class="hero-art" aria-label="Cadou festiv ilustrat">
           <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
@@ -58,9 +58,9 @@
 
     <section class="stats-bar shell" aria-label="Informații despre eveniment">
       <div class="stat"><strong id="participant-count">—</strong><span>membri înscriși</span></div><div class="stat-rule"></div>
-      <div class="stat"><strong>100 <small>MDL</small></strong><span>valoarea minimă a cadoului</span></div><div class="stat-rule"></div>
+      <div class="stat"><strong>≈300 <small>MDL</small></strong><span>bugetul recomandat per cadou</span></div><div class="stat-rule"></div>
       <div class="stat"><strong id="event-status">SE VERIFICĂ</strong><span>stadiul înscrierilor</span></div><div class="stat-rule"></div>
-      <div class="stat"><strong id="event-date">În curând</strong><span>schimbul de cadouri</span><span id="event-details" hidden></span></div>
+      <div class="stat"><strong id="event-date">16 dec.</strong><span>schimbul de cadouri</span><span id="event-details">13:00–16:00</span></div>
     </section>
 
     <section id="cum-functioneaza" class="how-section section shell">
@@ -74,7 +74,7 @@
 
     <section id="inscriere" class="join-section section">
       <div class="shell join-layout">
-        <div class="join-intro"><div class="kicker light">E RÂNDUL TĂU</div><h2>Hai să facem<br /><em>magie</em> împreună.</h2><p>Fă primul pas și poate chiar tu vei transforma ziua cuiva într-o amintire frumoasă.</p><div class="join-highlights"><span>✓ Participare gratuită</span><span>✓ Date personale protejate</span><span>✓ Cadou de minimum 100 MDL</span><span>✓ Exclusiv membrii Senatului Studențesc ASEM</span></div><div class="join-decor" aria-hidden="true">✻</div></div>
+        <div class="join-intro"><div class="kicker light">E RÂNDUL TĂU</div><h2>Hai să facem<br /><em>magie</em> împreună.</h2><p>Fă primul pas și poate chiar tu vei transforma ziua cuiva într-o amintire frumoasă.</p><div class="join-highlights"><span>✓ Participare gratuită</span><span>✓ Date personale protejate</span><span>✓ Cadou de aproximativ 300 MDL</span><span>✓ Exclusiv membrii Senatului Studențesc ASEM</span></div><div class="join-decor" aria-hidden="true">✻</div></div>
         <div class="form-panel" id="registration-panel">
           <div class="form-header"><span class="form-tag">ÎNSCRIERE 2026</span><h3 id="form-title">Devino Secret Santa 🎅</h3><p id="form-subtitle">Doar câteva detalii și ești în joc.</p></div>
           <p id="connection-message" class="field-help" role="status">Se verifică disponibilitatea înscrierilor…</p><button class="btn btn-outline-dark form-submit" id="retry-connection" type="button" hidden>Reîncearcă conectarea</button>
@@ -113,17 +113,17 @@
       </div>
       <div id="admin-panel" class="admin-panel" hidden>
         <div class="admin-header"><div><div class="kicker">DOAR ORGANIZATORI</div><h3>Panoul de organizare</h3></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn btn-outline-dark btn-sm" id="export-csv" type="button">Exportă lista CSV</button><span class="admin-chip">ADMIN</span></div></div>
-        <div class="admin-controls"><label>Data schimbului de cadouri<input class="field" type="datetime-local" id="exchange-at" /></label><label>Locul întâlnirii<input class="field" type="text" maxlength="220" id="exchange-place" placeholder="Ex. Aula universității" /></label><label class="admin-toggle"><input id="registration-open" type="checkbox" /> Înscrieri deschise</label><button class="btn btn-outline-dark" id="save-settings" type="button">Salvează detaliile</button></div>
+        <div class="admin-controls"><label>Începutul schimbului de cadouri<input class="field" type="datetime-local" id="exchange-at" /></label><label>Finalul schimbului de cadouri<input class="field" type="datetime-local" id="exchange-end-at" /></label><label>Locul întâlnirii<input class="field" type="text" maxlength="220" id="exchange-place" placeholder="Ex. Aula universității" /></label><label class="admin-toggle"><input id="registration-open" type="checkbox" /> Înscrieri deschise</label><button class="btn btn-outline-dark" id="save-settings" type="button">Salvează detaliile</button></div>
         <div class="admin-summary"><span id="admin-stats">—</span><button id="admin-draw" type="button" class="btn btn-primary">Realizează extragerea ✨</button></div>
         <p class="field-help">Extragerea este definitivă. Fiecare membru primește un destinatar unic, ales aleatoriu dintre membrii înscriși. Persoanele nu își pot vedea reciproc extragerile.</p>
         <div class="table-wrap"><table class="admin-table"><thead><tr><th>Membru</th><th>Organizație</th><th>Cadou pregătit</th><th>Acțiuni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
       </div>
     </section>
 
-    <section id="reguli" class="rules-section section"><div class="shell rules-layout"><div><div class="kicker">MICUL REGULAMENT</div><h2>Mai multă bucurie,<br /><em>mai puține griji.</em></h2><p>Respectăm câteva reguli simple, ca toată lumea să se simtă inclusă.</p></div><div class="rules-list"><div><span>01</span><p><b>Minimum 100 MDL.</b> Cadoul trebuie să aibă valoarea de cel puțin 100 lei moldovenești. Poți oferi mai mult dacă îți dorești.</p></div><div><span>02</span><p><b>Păstrează surpriza.</b> Nu divulga numele persoanei extrase înainte de eveniment.</p></div><div><span>03</span><p><b>Fii atent la preferințe.</b> Wishlistul este o inspirație, nu o comandă obligatorie. Evită cadourile ofensatoare.</p></div><div><span>04</span><p><b>Înscriere responsabilă.</b> Participă doar dacă ești membru al Senatului Studențesc ASEM și poți pregăti și oferi un cadou la schimbul organizat.</p></div></div></div></section>
+    <section id="reguli" class="rules-section section"><div class="shell rules-layout"><div><div class="kicker">MICUL REGULAMENT</div><h2>Mai multă bucurie,<br /><em>mai puține griji.</em></h2><p>Respectăm câteva reguli simple, ca toată lumea să se simtă inclusă.</p></div><div class="rules-list"><div><span>01</span><p><b>Buget recomandat: aproximativ 300 MDL.</b> Alege un cadou în jurul acestei valori, ținând cont de preferințele colegului.</p></div><div><span>02</span><p><b>Păstrează surpriza.</b> Nu divulga numele persoanei extrase înainte de eveniment.</p></div><div><span>03</span><p><b>Fii atent la preferințe.</b> Wishlistul este o inspirație, nu o comandă obligatorie. Evită cadourile ofensatoare.</p></div><div><span>04</span><p><b>Înscriere responsabilă.</b> Participă doar dacă ești membru al Senatului Studențesc ASEM și poți pregăti și oferi un cadou la schimbul organizat.</p></div></div></div></section>
     <section class="closing-cta shell"><span class="closing-star">✳</span><h2>Fii motivul pentru care<br />cineva <em>zâmbește.</em></h2><a href="#inscriere" class="btn btn-dark">Intră în poveste <span>↗</span></a><span class="closing-star right">✳</span></section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span class="brand footer-brand"><span class="brand-mark">✳</span><span class="brand-name">SECRET SANTA<span>SENAT ASEM</span></span></span><span>Inițiativă studențească · Senatul Studențesc ASEM · 2026</span><span>100 MDL · un zâmbet neprețuit</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span class="brand footer-brand"><span class="brand-mark">✳</span><span class="brand-name">SECRET SANTA<span>SENAT ASEM</span></span></span><span>Inițiativă studențească · Senatul Studențesc ASEM · 2026</span><span>~300 MDL · un zâmbet neprețuit</span></div></footer>
   <script type="module">
 const SUPABASE_URL = '', SUPABASE_ANON_KEY = '';
 
@@ -131,7 +131,7 @@ const $ = (id) => document.getElementById(id);
 const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 const STORAGE_KEY = 'secret-santa-senate-demo-v2';
 const STATUS_DEFAULTS = { name: 'Secret Santa Senat ASEM', registration_open: true, draw_done: false,
-  budget_min: 100, exchange_at: null, exchange_place: '', participant_count: 0 };
+  budget_min: 300, exchange_at: '2026-12-16T11:00:00Z', exchange_end_at: '2026-12-16T14:00:00Z', exchange_place: '', participant_count: 0 };
 const state = { client: null, user: null, profile: null, status: {...STATUS_DEFAULTS},
   assignment: null, isAdmin: false, attendees: [] };
 let demo = null;
@@ -272,7 +272,9 @@ function render(){
   $('send-code').disabled=!connectionReady||authBusy;
   show('sign-out-unregistered',signedIn&&!state.profile);
   show('event-details',!!(s.exchange_at||s.exchange_place));
-  setText('event-details',[s.exchange_at?formatDateTime(s.exchange_at):'',s.exchange_place].filter(Boolean).join(' · '));
+  const eventTime=v=>new Intl.DateTimeFormat('ro-MD',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Chisinau'}).format(new Date(v));
+  const timeRange=s.exchange_at?(s.exchange_end_at?eventTime(s.exchange_at)+'–'+eventTime(s.exchange_end_at):eventTime(s.exchange_at)):'';
+  setText('event-details',[timeRange,s.exchange_place].filter(Boolean).join(' · '));
   show('auth-form',!signedIn);
   show('profile-form',signedIn && (!!state.profile||!!s.registration_open));
   show('registration-closed',!s.registration_open && !state.profile);
@@ -316,6 +318,7 @@ function render(){
   }
   if(state.isAdmin){
     setValue('exchange-at',toLocalInput(s.exchange_at));
+    setValue('exchange-end-at',toLocalInput(s.exchange_end_at));
     setValue('exchange-place',s.exchange_place);
     $('registration-open').checked=s.registration_open;
     $('registration-open').disabled=s.draw_done;
@@ -436,9 +439,10 @@ async function changeGiftReady(){
   toast(checked?'Felicitări! Cadoul este marcat ca pregătit. 🎁':'Marcajul a fost actualizat.');
 }
 async function saveSettings(){
-  const s={p_registration_open:$('registration-open').checked,p_exchange_at:toISO($('exchange-at').value),p_exchange_place:$('exchange-place').value.trim()};
+  const s={p_registration_open:$('registration-open').checked,p_exchange_at:toISO($('exchange-at').value),p_exchange_end_at:toISO($('exchange-end-at').value),p_exchange_place:$('exchange-place').value.trim()};
+  if(s.p_exchange_end_at&&(!s.p_exchange_at||new Date(s.p_exchange_end_at)<=new Date(s.p_exchange_at)))throw Error('Ora de final trebuie să fie după ora de început.');
   if(DEMO){if(demo.status.draw_done&&s.p_registration_open)throw Error('Nu poți redeschide după extragere.');
-    Object.assign(demo.status,{registration_open:s.p_registration_open,exchange_at:s.p_exchange_at,exchange_place:s.p_exchange_place});demoSave();}
+    Object.assign(demo.status,{registration_open:s.p_registration_open,exchange_at:s.p_exchange_at,exchange_end_at:s.p_exchange_end_at,exchange_place:s.p_exchange_place});demoSave();}
   else{const {error}=await state.client.rpc('configure_santa_event',s);if(error) throw error;}
   await load();
   toast('Detaliile evenimentului au fost actualizate.');
