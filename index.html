@@ -54,8 +54,8 @@
     <section class="stats-bar shell" aria-label="Informații despre eveniment">
       <div class="stat"><strong id="participant-count">—</strong><span>studenți înscriși</span></div><div class="stat-rule"></div>
       <div class="stat"><strong>100 <small>MDL</small></strong><span>valoarea minimă a cadoului</span></div><div class="stat-rule"></div>
-      <div class="stat"><strong id="event-status">DESCHIS</strong><span>stadiul înscrierilor</span></div><div class="stat-rule"></div>
-      <div class="stat"><strong id="event-date">În curând</strong><span>schimbul de cadouri</span></div>
+      <div class="stat"><strong id="event-status">SE VERIFICĂ</strong><span>stadiul înscrierilor</span></div><div class="stat-rule"></div>
+      <div class="stat"><strong id="event-date">În curând</strong><span>schimbul de cadouri</span><span id="event-details" hidden></span></div>
     </section>
 
     <section id="cum-functioneaza" class="how-section section shell">
@@ -72,11 +72,12 @@
         <div class="join-intro"><div class="kicker light">E RÂNDUL TĂU</div><h2>Hai să facem<br /><em>magie</em> împreună.</h2><p>Fă primul pas și poate chiar tu vei transforma ziua cuiva într-o amintire frumoasă.</p><div class="join-highlights"><span>✓ Participare gratuită</span><span>✓ Date personale protejate</span><span>✓ Cadou de minimum 100 MDL</span><span>✓ Toate facultățile sunt binevenite</span></div><div class="join-decor" aria-hidden="true">✻</div></div>
         <div class="form-panel" id="registration-panel">
           <div class="form-header"><span class="form-tag">ÎNSCRIERE 2026</span><h3 id="form-title">Devino Secret Santa 🎅</h3><p id="form-subtitle">Doar câteva detalii și ești în joc.</p></div>
+          <p id="connection-message" class="field-help" role="status">Se verifică disponibilitatea înscrierilor…</p><button class="btn btn-outline-dark form-submit" id="retry-connection" type="button" hidden>Reîncearcă conectarea</button>
           <div id="auth-form">
             <label class="field-label" for="email">Adresa de email</label><input class="field" id="email" type="email" autocomplete="email" placeholder="nume@universitate.md" maxlength="254" />
             <label class="field-label" for="password">Parolă (minimum 8 caractere)</label><input class="field" id="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Creează sau introdu parola ta" />
-            <button class="btn btn-dark form-submit" id="create-account" type="button">Particip prima dată · Creează cont <span>→</span></button>
-            <button class="btn btn-outline-dark form-submit" id="send-code" type="button" style="margin-top:10px">Am deja cont · Autentificare <span>→</span></button>
+            <button class="btn btn-dark form-submit" id="create-account" type="button" disabled>Particip prima dată · Creează cont <span>→</span></button>
+            <button class="btn btn-outline-dark form-submit" id="send-code" type="button" disabled style="margin-top:10px">Am deja cont · Autentificare <span>→</span></button>
             <p class="field-help">Folosește un email real și reține parola până la finalul evenimentului. Conturile nu solicită confirmare prin email în această versiune.</p>
           </div>
           <form id="profile-form" hidden>
@@ -88,6 +89,7 @@
             <button class="btn btn-dark form-submit" type="submit" id="save-profile">Confirmă înscrierea <span>→</span></button>
             <p class="field-help" id="profile-hint">Îți poți actualiza dorințele din cont.</p>
           </form>
+          <button id="sign-out-unregistered" class="text-link text-button" type="button" hidden>Deconectare ↗</button>
           <div id="registration-closed" class="empty-state" hidden>🔒 Înscrierile sunt închise. Dacă ești înscris, poți accesa în continuare contul tău.</div>
         </div>
       </div>
@@ -108,7 +110,7 @@
       <div id="admin-panel" class="admin-panel" hidden>
         <div class="admin-header"><div><div class="kicker">DOAR ORGANIZATORI</div><h3>Panoul de organizare</h3></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn btn-outline-dark btn-sm" id="export-csv" type="button">Exportă lista CSV</button><span class="admin-chip">ADMIN</span></div></div>
         <div class="admin-controls"><label>Data schimbului de cadouri<input class="field" type="datetime-local" id="exchange-at" /></label><label>Locul întâlnirii<input class="field" type="text" maxlength="220" id="exchange-place" placeholder="Ex. Aula universității" /></label><label class="admin-toggle"><input id="registration-open" type="checkbox" /> Înscrieri deschise</label><button class="btn btn-outline-dark" id="save-settings" type="button">Salvează detaliile</button></div>
-        <div class="admin-summary"><span id="admin-stats">—</span><button id="export-csv" type="button" class="btn btn-outline-dark">Export CSV ↓</button><button id="admin-draw" type="button" class="btn btn-primary">Realizează extragerea ✨</button></div>
+        <div class="admin-summary"><span id="admin-stats">—</span><button id="admin-draw" type="button" class="btn btn-primary">Realizează extragerea ✨</button></div>
         <p class="field-help">Extragerea este definitivă. Fiecare student primește un destinatar unic; algoritmul preferă facultăți diferite. Persoanele nu își pot vedea reciproc extragerile.</p>
         <div class="table-wrap"><table class="admin-table"><thead><tr><th>Student</th><th>Universitate / Facultate</th><th>Cadou pregătit</th><th>Acțiuni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
       </div>
