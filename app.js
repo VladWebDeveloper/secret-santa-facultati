@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 const $ = (id) => document.getElementById(id);
 const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 const STORAGE_KEY = 'secret-santa-campus-demo-v1';
-const STATUS_DEFAULTS = { name: 'Secret Santa Campus', registration_open: true, draw_done: false,
+const STATUS_DEFAULTS = { name: 'Secret Santa Senat ASEM', registration_open: true, draw_done: false,
   budget_min: 100, exchange_at: null, exchange_place: '', participant_count: 0 };
 const state = { client: null, user: null, profile: null, status: {...STATUS_DEFAULTS},
   assignment: null, isAdmin: false, attendees: [] };
@@ -162,18 +162,18 @@ function render(){
     setText('form-title',state.profile?'Actualizează wishlistul ♡':'Completează înscrierea 🎅');
     setText('form-subtitle',state.profile?'Dorințele tale îl vor ajuta pe Secret Santa.':'Spune-ne câteva lucruri despre tine.');
     setText('save-profile',state.profile?'Salvează modificările →':'Confirmă înscrierea →');
-    ['full-name','university','faculty'].forEach((id,i)=>{
-      const prop=['full_name','university','faculty'][i];
-      setValue(id,state.profile?.[prop]);
-      $(id).disabled=!!state.profile&&(!s.registration_open||s.draw_done);
-    });
+    setValue('full-name',state.profile?.full_name);
+    $('full-name').disabled=!!state.profile&&(!s.registration_open||s.draw_done);
+    show('senate-invite-field',!state.profile);
+    $('senate-invite').required=!state.profile&&!DEMO;
+    setValue('senate-invite','');
     setValue('wishlist',state.profile?.wishlist);
     setValue('avoid',state.profile?.avoid_gifts);
     $('consent').checked=!!state.profile;
     setText('profile-hint',s.draw_done||!s.registration_open?'După închiderea înscrierilor poți modifica doar dorințele.':'Poți modifica datele până la închiderea înscrierilor.');
     if(state.profile){
       setText('member-name',state.profile.full_name);
-      setText('member-faculty',`${state.profile.faculty} · ${state.profile.university}`);
+      setText('member-faculty','Senatul Studențesc ASEM');
       setText('member-email',state.profile.email);
       const assignment=state.assignment;
       show('assignment-pending',!assignment);
@@ -181,7 +181,7 @@ function render(){
       setText('assignment-status',assignment?'DEZVĂLUIT':'ÎN AȘTEPTARE');
       if(assignment){
         setText('recipient-name',assignment.recipient_name||assignment.full_name);
-        setText('recipient-school',`${assignment.recipient_faculty||assignment.faculty} · ${assignment.recipient_university||assignment.university}`);
+        setText('recipient-school','Senatul Studențesc ASEM');
         setText('recipient-wishes',assignment.recipient_wishlist||assignment.wishlist);
         const avoided=assignment.recipient_avoid??assignment.avoid_gifts??'';
         show('avoid-box',!!avoided);
@@ -203,7 +203,7 @@ function render(){
     tbody.replaceChildren();
     state.attendees.forEach(person=>{
       const tr=document.createElement('tr');
-      const cells=[person.full_name,`${person.university} · ${person.faculty}`,person.gift_ready?'✅ Da':'—'];
+      const cells=[person.full_name,'Senatul Studențesc ASEM',person.gift_ready?'✅ Da':'—'];
       cells.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});
       const td=document.createElement('td');
       if(s.registration_open&&!s.draw_done){
@@ -219,12 +219,13 @@ function render(){
 }
 function profileInput() {
   const values={
-    p_full_name:$('full-name').value.trim(),p_university:$('university').value.trim(),
-    p_faculty:$('faculty').value.trim(),p_wishlist:$('wishlist').value.trim(),
+    p_full_name:$('full-name').value.trim(),p_university:'ASEM',
+    p_faculty:'Senatul Studențesc',p_wishlist:$('wishlist').value.trim(),
     p_avoid_gifts:$('avoid').value.trim()
   };
   if(values.p_full_name.length<3||values.p_university.length<2||values.p_faculty.length<2||values.p_wishlist.length<4)
-    throw Error('Completează numele, universitatea, facultatea și cel puțin o dorință.');
+    throw Error('Completează numele și cel puțin o dorință.');
+  if(!DEMO&&!state.profile&&!$('senate-invite').value.trim()) throw Error('Introdu codul de invitație Senat.');
   if(!$('consent').checked) throw Error('Este necesar acordul pentru participare.');
   return values;
 }
@@ -290,7 +291,7 @@ async function saveProfile(event){
     }
     demoSave();
   }else{
-    const {error}=await state.client.rpc('save_santa_profile',values);
+    const {error}=await state.client.rpc('save_senate_profile',{p_full_name:values.p_full_name,p_wishlist:values.p_wishlist,p_avoid_gifts:values.p_avoid_gifts,p_invite:$('senate-invite').value.trim()});
     if(error) throw error;
   }
   await load();
@@ -325,12 +326,12 @@ async function drawNames(){
   if(DEMO) result=demoDraw();
   else{const {data,error}=await state.client.rpc('draw_santa_names');if(error) throw error;result=data;}
   await load();
-  toast(`Extragere reușită! ${result.participants} participanți, ${result.cross_faculty} perechi între facultăți diferite.`);
+  toast(`Extragere reușită! ${result.participants} membri, fiecare cu un destinatar unic.`);
 }
 function exportCSV(){
   if(!state.isAdmin) return;
-  const header=['Nume','Email','Universitate','Facultate','Cadou pregătit'];
-  const lines=[header,...state.attendees.map(p=>[p.full_name,p.email,p.university,p.faculty,p.gift_ready?'Da':'Nu'])];
+  const header=['Nume','Email','Organizație','Cadou pregătit'];
+  const lines=[header,...state.attendees.map(p=>[p.full_name,p.email,'Senatul Studențesc ASEM',p.gift_ready?'Da':'Nu'])];
   const quote=value=>{let cell=String(value??'');if(/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(cell))cell="'"+cell;return '"'+cell.replaceAll('"','""')+'"';};
   const csv='\uFEFF'+lines.map(row=>row.map(quote).join(';')).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
