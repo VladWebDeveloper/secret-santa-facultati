@@ -123,7 +123,7 @@ async function load() {
       }
       if(state.isAdmin){
         const {data:list,error:listErr}=await state.client.from('participants')
-          .select('user_id,full_name,university,faculty,email,gift_ready,joined_at')
+          .select('user_id,full_name,university,faculty,email,wishlist,avoid_gifts,gift_ready,joined_at')
           .order('joined_at',{ascending:true});
         if(listErr) throw listErr;
         state.attendees=list||[];
@@ -203,7 +203,8 @@ function render(){
     tbody.replaceChildren();
     state.attendees.forEach(person=>{
       const tr=document.createElement('tr');
-      const cells=[person.full_name,'Senatul Studențesc ASEM',person.gift_ready?'✅ Da':'—'];
+      const identity=document.createElement('td');const name=document.createElement('strong');name.textContent=person.full_name;const email=document.createElement('small');email.className='admin-email';email.textContent=person.email||'—';identity.append(name,email);tr.append(identity);
+      const cells=[person.wishlist||'—',person.avoid_gifts||'—',person.joined_at?formatDateTime(person.joined_at):'—',person.gift_ready?'✅ Da':'—'];
       cells.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});
       const td=document.createElement('td');
       if(s.registration_open&&!s.draw_done){
@@ -330,8 +331,8 @@ async function drawNames(){
 }
 function exportCSV(){
   if(!state.isAdmin) return;
-  const header=['Nume','Email','Organizație','Cadou pregătit'];
-  const lines=[header,...state.attendees.map(p=>[p.full_name,p.email,'Senatul Studențesc ASEM',p.gift_ready?'Da':'Nu'])];
+  const header=['Nume','Email','Wishlist','Cadouri de evitat','Data înscrierii','Cadou pregătit'];
+  const lines=[header,...state.attendees.map(p=>[p.full_name,p.email,p.wishlist||'',p.avoid_gifts||'',p.joined_at?formatDateTime(p.joined_at):'',p.gift_ready?'Da':'Nu'])];
   const quote=value=>{let cell=String(value??'');if(/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(cell))cell="'"+cell;return '"'+cell.replaceAll('"','""')+'"';};
   const csv='\uFEFF'+lines.map(row=>row.map(quote).join(';')).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
