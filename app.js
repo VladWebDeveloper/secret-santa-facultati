@@ -9,6 +9,8 @@ const state = { client: null, user: null, profile: null, status: {...STATUS_DEFA
   assignment: null, isAdmin: false, attendees: [] };
 let demo = null;
 let toastTimer;
+let connectionReady = false;
+let authBusy = false;
 
 function toast(message, error = false) {
   const el = $('notice');
@@ -128,6 +130,7 @@ async function load() {
       }
     }
   }
+  connectionReady = true;
   render();
 }
 function render(){
@@ -136,6 +139,13 @@ function render(){
   setText('event-status',s.draw_done?'EXTRAS':s.registration_open?'DESCHIS':'ÎNCHIS');
   setText('event-date',formatDate(s.exchange_at));
   const signedIn=!!state.user;
+  show('connection-message',false);
+  show('retry-connection',false);
+  $('create-account').disabled=!connectionReady||authBusy||!s.registration_open||s.draw_done;
+  $('send-code').disabled=!connectionReady||authBusy;
+  show('sign-out-unregistered',signedIn&&!state.profile);
+  show('event-details',!!(s.exchange_at||s.exchange_place));
+  setText('event-details',[s.exchange_at?formatDateTime(s.exchange_at):'',s.exchange_place].filter(Boolean).join(' · '));
   show('auth-form',!signedIn);
   show('profile-form',signedIn && (!!state.profile||!!s.registration_open));
   show('registration-closed',!s.registration_open && !state.profile);
@@ -219,6 +229,8 @@ function profileInput() {
   return values;
 }
 async function authenticate(createAccount = false){
+  if(!connectionReady) throw Error('Serverul nu este disponibil. Reîncearcă conectarea.');
+  if(createAccount && (!state.status.registration_open || state.status.draw_done)) throw Error('Înscrierile sunt închise.');
   const email=cleanEmail($('email').value);
   const password=$('password').value;
   if(!/^\S+@\S+\.\S+$/.test(email)) throw Error('Introdu o adresă de email validă.');
@@ -235,6 +247,7 @@ async function authenticate(createAccount = false){
   if(error) throw error;
   if(!data?.session) throw Error('Nu s-a creat sesiunea. Verifică setările de confirmare email și contactează organizatorii.');
   state.user=data.user||data.session.user;
+  setValue('password','');
   await load();
   window.location.hash=state.profile?'cont':'inscriere';
   toast(createAccount?'Cont creat! Completează acum formularul de înscriere. 🎁':'Bine ai revenit!');
@@ -318,16 +331,19 @@ function exportCSV(){
   if(!state.isAdmin) return;
   const header=['Nume','Email','Universitate','Facultate','Cadou pregătit'];
   const lines=[header,...state.attendees.map(p=>[p.full_name,p.email,p.university,p.faculty,p.gift_ready?'Da':'Nu'])];
-  const quote=value=>'"'+String(value??'').replaceAll('\"','\"\"')+'"';
+  const quote=value=>{let cell=String(value??'');if(/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(cell))cell="'"+cell;return '"'+cell.replaceAll('"','""')+'"';};
   const csv='\uFEFF'+lines.map(row=>row.map(quote).join(';')).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   const anchor=document.createElement('a');anchor.href=url;anchor.download='secret-santa-participanti.csv';
   document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function attach(){
-  $('send-code').addEventListener('click',()=>safe(()=>authenticate(false),$('send-code')));
-  $('create-account').addEventListener('click',()=>safe(()=>authenticate(true),$('create-account')));
-  ['email','password'].forEach(id=>$(id).addEventListener('keydown',event=>{if(event.key==='Enter')safe(()=>authenticate(false),$('send-code'));}));
+  const runAuth=async(create)=>{if(authBusy||!connectionReady)return;authBusy=true;$('send-code').disabled=true;$('create-account').disabled=true;try{await safe(()=>authenticate(create));}finally{authBusy=false;$('send-code').disabled=!connectionReady;$('create-account').disabled=!connectionReady||!state.status.registration_open||state.status.draw_done;}};
+  $('send-code').addEventListener('click',()=>runAuth(false));
+  $('create-account').addEventListener('click',()=>runAuth(true));
+  ['email','password'].forEach(id=>$(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();runAuth(false);}}));
+  $('retry-connection').addEventListener('click',()=>window.location.reload());
+  $('sign-out-unregistered').addEventListener('click',()=>safe(signOut,$('sign-out-unregistered')));
   $('claim-admin').addEventListener('click',()=>safe(claimAdmin,$('claim-admin')));
   $('admin-rows').addEventListener('click',event=>{
     const button=event.target.closest('button[data-user-id]');
@@ -356,6 +372,6 @@ async function boot(){
       // Nu apela RPC direct în callback-ul Supabase: evită deadlock-ul de sesiune.
       setTimeout(()=>safe(load),0);
     });
-  }catch(error){console.error(error);toast('Conectarea la server a eșuat: '+humanError(error),true);}
+  }catch(error){console.error(error);connectionReady=false;setText('event-status','INDISPONIBIL');setText('connection-message','Înscrierile sunt temporar indisponibile. Reîncearcă mai târziu.');show('connection-message',true);show('retry-connection',true);$('create-account').disabled=true;$('send-code').disabled=true;toast('Conectarea la server a eșuat. Reîncearcă mai târziu.',true);}
 }
 boot();
