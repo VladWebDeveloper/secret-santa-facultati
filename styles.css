@@ -4,3 +4,6 @@
 
 /* Confidential organizer details */
 .admin-details{min-width:960px}.admin-details td{vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}.admin-details td:nth-child(1){min-width:170px}.admin-details td:nth-child(2),.admin-details td:nth-child(3){min-width:190px;max-width:340px}.admin-email{display:block;color:var(--muted);font-size:12px;margin-top:4px;overflow-wrap:anywhere}.admin-details td:nth-child(4){min-width:120px}
+
+/* Prominent enrollment deadline, responsive */
+.deadline-banner{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:15px 19px;max-width:530px;background:#f4cd80;color:#12382e;border:1px solid #ffe4a8;border-radius:12px;box-shadow:0 8px 24px #0002;line-height:1.25}.deadline-icon{font-size:28px;flex:none}.deadline-banner small{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.deadline-banner strong{display:block;font-size:clamp(18px,2.2vw,25px);font-weight:800;letter-spacing:-.025em}.form-header .deadline-banner{margin:15px 0 0;box-shadow:none;max-width:none}.form-header .deadline-banner strong{font-size:20px}@media(max-width:600px){.deadline-banner{padding:13px 14px;gap:10px}.deadline-banner strong{font-size:19px}.deadline-icon{font-size:24px}}
