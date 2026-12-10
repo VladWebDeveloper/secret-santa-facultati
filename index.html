@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,20,1;9..144,700,20,1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=deadline-banner-20261210" />
 </head>
 <body>
   <div id="notice" class="notice" role="status" aria-live="polite"></div>
@@ -38,7 +38,8 @@
           <h1>Un cadou mic.<br /><em>O bucurie</em> <span>mare.</span></h1>
           <p class="hero-sub">Magia sărbătorilor ne aduce împreună în Senatul Studențesc ASEM. Înscrie-te, scrie-ți dorințele și pregătește o surpriză pentru un coleg din Senat.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#inscriere" id="hero-join">Vreau să particip <span aria-hidden="true">↗</span></a><a href="#cum-functioneaza" class="btn btn-ghost">Descoperă cum funcționează <span aria-hidden="true">↓</span></a></div>
-          <div class="hero-pills"><span>🎁 Buget recomandat <b>~300 MDL</b></span><span>🔒 Extragere secretă</span><span>🎓 Exclusiv Senat ASEM</span><span>⏳ Înscrieri până la <b>12 dec., 23:00</b></span></div>
+          <div class="deadline-banner" role="note"><span class="deadline-icon" aria-hidden="true">⏳</span><div><small>Termen-limită de înscriere</small><strong>Sâmbătă, 12 decembrie · 23:00</strong></div></div>
+          <div class="hero-pills"><span>🎁 Buget recomandat <b>~300 MDL</b></span><span>🔒 Extragere secretă</span><span>🎓 Exclusiv Senat ASEM</span></div>
         </div>
         <div class="hero-art" aria-label="Cadou festiv ilustrat">
           <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
@@ -71,7 +72,7 @@
       <div class="shell join-layout">
         <div class="join-intro"><div class="kicker light">E RÂNDUL TĂU</div><h2>Hai să facem<br /><em>magie</em> împreună.</h2><p>Fă primul pas și poate chiar tu vei transforma ziua cuiva într-o amintire frumoasă.</p><div class="join-highlights"><span>✓ Participare gratuită</span><span>✓ Date personale protejate</span><span>✓ Cadou de aproximativ 300 MDL</span><span>✓ Exclusiv membrii Senatului Studențesc ASEM</span></div><div class="join-decor" aria-hidden="true">✻</div></div>
         <div class="form-panel" id="registration-panel">
-          <div class="form-header"><span class="form-tag">ÎNSCRIERE 2026</span><h3 id="form-title">Devino Secret Santa 🎅</h3><p id="form-subtitle">Doar câteva detalii și ești în joc.</p><p class="field-help"><strong>⏳ Termen de înscriere: sâmbătă, 12 decembrie 2026, ora 23:00.</strong></p></div>
+          <div class="form-header"><span class="form-tag">ÎNSCRIERE 2026</span><h3 id="form-title">Devino Secret Santa 🎅</h3><p id="form-subtitle">Doar câteva detalii și ești în joc.</p><div class="deadline-banner" role="note"><span class="deadline-icon" aria-hidden="true">⏳</span><div><small>Termen-limită de înscriere</small><strong>Sâmbătă, 12 decembrie · 23:00</strong></div></div></div>
           <p id="connection-message" class="field-help" role="status">Se verifică disponibilitatea înscrierilor…</p><button class="btn btn-outline-dark form-submit" id="retry-connection" type="button" hidden>Reîncearcă conectarea</button>
           <div id="auth-form">
             <label class="field-label" for="email">Adresa de email</label><input class="field" id="email" type="email" autocomplete="email" placeholder="nume@email.md" maxlength="254" />
