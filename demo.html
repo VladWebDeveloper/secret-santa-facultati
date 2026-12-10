@@ -14,6 +14,9 @@
 
 .admin-activation{max-width:620px;margin:30px auto 0;padding:28px 30px;background:#fffdf8;border:1px solid #d9e0d5;border-radius:12px}.admin-activation h3{font-family:var(--serif);font-size:24px;margin-bottom:8px}.admin-activation p{font-size:13px;color:var(--muted)}.admin-activation-row{display:flex;align-items:center;gap:12px}.admin-activation-row .field{margin:0;flex:1;min-width:0}.admin-activation-row button{flex-shrink:0}@media(max-width:640px){.admin-activation-row{flex-direction:column;align-items:stretch}.admin-activation{padding:24px 20px}}
 
+
+/* Confidential organizer details */
+.admin-details{min-width:960px}.admin-details td{vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}.admin-details td:nth-child(1){min-width:170px}.admin-details td:nth-child(2),.admin-details td:nth-child(3){min-width:190px;max-width:340px}.admin-email{display:block;color:var(--muted);font-size:12px;margin-top:4px;overflow-wrap:anywhere}.admin-details td:nth-child(4){min-width:120px}
 </style>
 </head>
 <body>
@@ -116,7 +119,7 @@
         <div class="admin-controls"><label>Începutul schimbului de cadouri<input class="field" type="datetime-local" id="exchange-at" /></label><label>Finalul schimbului de cadouri<input class="field" type="datetime-local" id="exchange-end-at" /></label><label>Locul întâlnirii<input class="field" type="text" maxlength="220" id="exchange-place" placeholder="Ex. Aula universității" /></label><label class="admin-toggle"><input id="registration-open" type="checkbox" /> Înscrieri deschise</label><button class="btn btn-outline-dark" id="save-settings" type="button">Salvează detaliile</button></div>
         <div class="admin-summary"><span id="admin-stats">—</span><button id="admin-draw" type="button" class="btn btn-primary">Realizează extragerea ✨</button></div>
         <p class="field-help">Extragerea este definitivă. Fiecare membru primește un destinatar unic, ales aleatoriu dintre membrii înscriși. Persoanele nu își pot vedea reciproc extragerile.</p>
-        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Membru</th><th>Organizație</th><th>Cadou pregătit</th><th>Acțiuni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
+        <p class="field-help">Date confidențiale, vizibile doar organizatorilor. Glisează tabelul orizontal pentru toate detaliile.</p><div class="table-wrap"><table class="admin-table admin-details"><thead><tr><th>Membru / Email</th><th>Wishlist</th><th>Cadouri de evitat</th><th>Data înscrierii</th><th>Cadou pregătit</th><th>Acțiuni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
       </div>
     </section>
 
@@ -250,7 +253,7 @@ async function load() {
       }
       if(state.isAdmin){
         const {data:list,error:listErr}=await state.client.from('participants')
-          .select('user_id,full_name,university,faculty,email,gift_ready,joined_at')
+          .select('user_id,full_name,university,faculty,email,wishlist,avoid_gifts,gift_ready,joined_at')
           .order('joined_at',{ascending:true});
         if(listErr) throw listErr;
         state.attendees=list||[];
@@ -330,7 +333,8 @@ function render(){
     tbody.replaceChildren();
     state.attendees.forEach(person=>{
       const tr=document.createElement('tr');
-      const cells=[person.full_name,'Senatul Studențesc ASEM',person.gift_ready?'✅ Da':'—'];
+      const identity=document.createElement('td');const name=document.createElement('strong');name.textContent=person.full_name;const email=document.createElement('small');email.className='admin-email';email.textContent=person.email||'—';identity.append(name,email);tr.append(identity);
+      const cells=[person.wishlist||'—',person.avoid_gifts||'—',person.joined_at?formatDateTime(person.joined_at):'—',person.gift_ready?'✅ Da':'—'];
       cells.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});
       const td=document.createElement('td');
       if(s.registration_open&&!s.draw_done){
@@ -457,8 +461,8 @@ async function drawNames(){
 }
 function exportCSV(){
   if(!state.isAdmin) return;
-  const header=['Nume','Email','Organizație','Cadou pregătit'];
-  const lines=[header,...state.attendees.map(p=>[p.full_name,p.email,'Senatul Studențesc ASEM',p.gift_ready?'Da':'Nu'])];
+  const header=['Nume','Email','Wishlist','Cadouri de evitat','Data înscrierii','Cadou pregătit'];
+  const lines=[header,...state.attendees.map(p=>[p.full_name,p.email,p.wishlist||'',p.avoid_gifts||'',p.joined_at?formatDateTime(p.joined_at):'',p.gift_ready?'Da':'Nu'])];
   const quote=value=>{let cell=String(value??'');if(/^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(cell))cell="'"+cell;return '"'+cell.replaceAll('"','""')+'"';};
   const csv='\uFEFF'+lines.map(row=>row.map(quote).join(';')).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
