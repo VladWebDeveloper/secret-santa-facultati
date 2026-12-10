@@ -13,7 +13,7 @@ Aplicație web pentru **Secret Santa exclusiv pentru membrii Senatului Studențe
 ## Ce poate face un membru al Senatului
 
 1. Creează un cont cu email + parolă de cel puțin 8 caractere (sau se autentifică într-un cont existent).
-2. Își completează numele, codul de invitație primit de la organizatori, wishlistul și eventual cadourile de evitat. Codul este verificat pe server, nu doar în browser.
+2. Își completează numele, wishlistul și eventual cadourile de evitat. Înscrierea nu necesită cod de invitație; organizatorii verifică apartenența la Senat.
 3. Poate edita datele până la închiderea înscrierilor; după închidere poate edita doar wishlistul.
 4. După extragere, vede numai persoana extrasă și dorințele acesteia.
 5. Poate marca acel cadou drept pregătit.
@@ -56,7 +56,7 @@ Structura:
 - `config.js`: URL Supabase și publishable key
 - `supabase/schema.sql`: schema, RLS, funcțiile de bază
 - `supabase/organizer-tools.sql`: acces organizator și moderare (conține **doar hash-ul** codului privat)
-- `supabase/senate-only.sql`: migrare obligatorie pentru ediția Senatului; generează codul de invitație la prima instalare. Codul se distribuie doar membrilor.
+- `supabase/senate-only.sql`: migrare obligatorie pentru ediția Senatului, fără cod de invitație.
 - `demo.html`: versiune demonstrativă cu date fictive; nu se utilizează pentru înscrieri reale.
 - `tests/draw.test.mjs`: teste ale algoritmului de repartizare
 
