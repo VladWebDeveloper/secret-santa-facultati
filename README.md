@@ -18,7 +18,9 @@ Aplicație web pentru **Secret Santa exclusiv pentru membrii Senatului Studențe
 4. După extragere, vede numai persoana extrasă și dorințele acesteia.
 5. Poate marca acel cadou drept pregătit.
 
-**Valoare minimă obligatorie a cadoului: 100 MDL.**
+**Buget recomandat per cadou: aproximativ 300 MDL.**
+
+Schimbul de cadouri: **16 decembrie 2026, 13:00–16:00** (ora Chișinăului).
 
 ## Ce poate face un organizator
 
@@ -56,6 +58,7 @@ Structura:
 - `config.js`: URL Supabase și publishable key
 - `supabase/schema.sql`: schema, RLS, funcțiile de bază
 - `supabase/organizer-tools.sql`: acces organizator și moderare (conține **doar hash-ul** codului privat)
+- `supabase/event-schedule.sql`: configurează bugetul recomandat și intervalul de schimb al cadourilor.
 - `supabase/senate-only.sql`: migrare obligatorie pentru ediția Senatului, fără cod de invitație.
 - `demo.html`: versiune demonstrativă cu date fictive; nu se utilizează pentru înscrieri reale.
 - `tests/draw.test.mjs`: teste ale algoritmului de repartizare
