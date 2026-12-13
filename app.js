@@ -74,9 +74,35 @@ function demoBoot(){
   $('demo-ribbon').hidden = false;
   state.user = demo.currentEmail ? { id:demo.currentEmail,email:demo.currentEmail } : null;
 }
-function demoDraw(){
+function readFixedPair(){
+  const a=$('pair-a').value, b=$('pair-b').value;
+  if(!a&&!b)return null;
+  if(!a||!b||a===b)throw Error('Alege doi participanți diferiți sau lasă ambele câmpuri goale.');
+  if(!state.attendees.some(p=>p.user_id===a)||!state.attendees.some(p=>p.user_id===b))throw Error('Perechea nu mai este validă.');
+  if(state.attendees.length===3)throw Error('Un singur participant ar rămâne fără destinatar. Renunță la pereche sau adaugă membri.');
+  if(!$('pair-consent').checked)throw Error('Confirmă acordul perechii și informarea participanților.');
+  return [a,b];
+}
+function demoDraw(pair=null){
   const people = demo.people;
   if(people.length<2) throw Error('Sunt necesari cel puțin doi participanți.');
+  if(pair){
+    const [a,b]=pair;
+    const first=people.find(p=>p.user_id===a),second=people.find(p=>p.user_id===b);
+    if(!first||!second||a===b||people.length===3)throw Error('Pereche invalidă.');
+    const others=people.filter(p=>p.user_id!==a&&p.user_id!==b);
+    let recipients;
+    do{
+      recipients=[...others];
+      for(let i=recipients.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[recipients[i],recipients[j]]=[recipients[j],recipients[i]];}
+    }while(recipients.some((p,i)=>p.user_id===others[i].user_id));
+    first.assigned_to=b;second.assigned_to=a;
+    others.forEach((p,i)=>{p.assigned_to=recipients[i].user_id;});
+    people.forEach(p=>{p.gift_ready=false;});
+    const cross=people.filter(p=>p.faculty.trim().toLowerCase()!==people.find(q=>q.user_id===p.assigned_to).faculty.trim().toLowerCase()).length;
+    demo.status.draw_done=true;demo.status.registration_open=false;demoSave();
+    return {participants:people.length,cross_faculty:cross,same_faculty:people.length-cross};
+  }
   const groups = new Map();
   people.forEach(p=>{const k=p.faculty.trim().toLocaleLowerCase('ro');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p);});
   const randomSort=arr=>arr.map(v=>({v,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.v);
@@ -196,6 +222,16 @@ function render(){
     $('registration-open').checked=s.registration_open;
     $('registration-open').disabled=s.draw_done;
     $('admin-draw').disabled=s.draw_done||state.attendees.length<2;
+    const priorPair=[$('pair-a').value,$('pair-b').value];
+    ['pair-a','pair-b'].forEach((id,index)=>{
+      const select=$(id);select.replaceChildren(new Option('Fără pereche',''));
+      state.attendees.forEach(p=>select.add(new Option(p.full_name+' — '+(p.email||''),p.user_id)));
+      select.value=state.attendees.some(p=>p.user_id===priorPair[index])?priorPair[index]:'';
+      select.disabled=s.draw_done;
+    });
+    $('pair-consent').checked=false;
+    $('pair-consent').disabled=s.draw_done;
+    $('fixed-pair-controls').hidden=s.draw_done;
     setText('admin-draw',s.draw_done?'Extragerea a fost finalizată ✓':'Realizează extragerea ✨');
     const ready=state.attendees.filter(p=>p.gift_ready).length;
     setText('admin-stats',`${state.attendees.length} participanți · ${ready} cadouri pregătite`);
@@ -322,10 +358,12 @@ async function saveSettings(){
   toast('Detaliile evenimentului au fost actualizate.');
 }
 async function drawNames(){
-  if(!window.confirm('Extragerea este definitivă și va închide înscrierile. Continui?'))return;
+  if(!state.isAdmin||state.status.draw_done)throw Error('Extragerea nu este disponibilă.');
+  const pair=readFixedPair();
+  if(!window.confirm(pair?'Extragere cu pereche prestabilită, definitivă. Restul vor fi repartizați aleatoriu. Continui?':'Extragerea este definitivă și va închide înscrierile. Continui?'))return;
   let result;
-  if(DEMO) result=demoDraw();
-  else{const {data,error}=await state.client.rpc('draw_santa_names');if(error) throw error;result=data;}
+  if(DEMO) result=demoDraw(pair);
+  else{const {data,error}=pair?await state.client.rpc('draw_santa_with_pair',{p_a:pair[0],p_b:pair[1],p_consent_confirmed:true}):await state.client.rpc('draw_santa_names');if(error) throw error;result=data;}
   await load();
   toast(`Extragere reușită! ${result.participants} membri, fiecare cu un destinatar unic.`);
 }
@@ -355,6 +393,7 @@ function attach(){
   $('sign-out').addEventListener('click',()=>safe(signOut,$('sign-out')));
   $('gift-ready').addEventListener('change',()=>safe(changeGiftReady));
   $('save-settings').addEventListener('click',()=>safe(saveSettings,$('save-settings')));
+  ['pair-a','pair-b'].forEach(id=>$(id).addEventListener('change',()=>{$('pair-consent').checked=false;}));
   $('admin-draw').addEventListener('click',()=>safe(drawNames,$('admin-draw')));
   $('export-csv').addEventListener('click',exportCSV);
 }
