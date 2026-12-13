@@ -85,6 +85,7 @@
             <label class="field-label" for="full-name">Nume și prenume *</label><input class="field" id="full-name" required minlength="3" maxlength="90" placeholder="Ex. Andreea Popescu" autocomplete="name" />
             <label class="field-label" for="wishlist">Lista mea de dorințe *</label><textarea class="field textarea" id="wishlist" required minlength="4" maxlength="1000" placeholder="Ex. O carte interesantă, o cană drăguță, ciocolată neagră, un joc de societate..."></textarea>
             <label class="field-label" for="avoid">Ce cadouri ai prefera să eviți? <span class="optional">opțional</span></label><textarea class="field textarea small" id="avoid" maxlength="600" placeholder="Ex. Nu consum produse cu lactoză, nu îmi plac lumânările parfumate..."></textarea>
+            <p class="field-help">Regula extragerii: o pereche reciprocă poate fi stabilită de organizatori cu acordul ambilor membri și informarea participanților. Restul sunt repartizați aleatoriu.</p>
             <label class="check-line"><input id="consent" type="checkbox" required /><span>Accept ca numele și preferințele mele să fie văzute doar de persoana care îmi oferă cadoul și de organizatori.</span></label>
             <button class="btn btn-dark form-submit" type="submit" id="save-profile">Confirmă înscrierea <span>→</span></button>
             <p class="field-help" id="profile-hint">Îți poți actualiza dorințele din cont.</p>
@@ -110,8 +111,15 @@
       <div id="admin-panel" class="admin-panel" hidden>
         <div class="admin-header"><div><div class="kicker">DOAR ORGANIZATORI</div><h3>Panoul de organizare</h3></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn btn-outline-dark btn-sm" id="export-csv" type="button">Exportă lista CSV</button><span class="admin-chip">ADMIN</span></div></div>
         <div class="admin-controls"><label>Începutul schimbului de cadouri<input class="field" type="datetime-local" id="exchange-at" /></label><label>Finalul schimbului de cadouri<input class="field" type="datetime-local" id="exchange-end-at" /></label><label>Locul întâlnirii<input class="field" type="text" maxlength="220" id="exchange-place" placeholder="Ex. Aula universității" /></label><label class="admin-toggle"><input id="registration-open" type="checkbox" /> Înscrieri deschise</label><button class="btn btn-outline-dark" id="save-settings" type="button">Salvează detaliile</button></div>
+        <fieldset class="admin-controls" id="fixed-pair-controls">
+          <legend>Pereche prestabilită (opțional)</legend>
+          <label>Participant A<select class="field" id="pair-a"><option value="">Fără pereche</option></select></label>
+          <label>Participant B<select class="field" id="pair-b"><option value="">Fără pereche</option></select></label>
+          <label class="admin-toggle"><input id="pair-consent" type="checkbox" /> Confirm acordul ambilor membri și că participanții au fost informați despre această regulă.</label>
+          <p class="field-help">A și B își oferă reciproc cadouri; restul sunt repartizați aleatoriu. Alegerea se aplică numai la extragere.</p>
+        </fieldset>
         <div class="admin-summary"><span id="admin-stats">—</span><button id="admin-draw" type="button" class="btn btn-primary">Realizează extragerea ✨</button></div>
-        <p class="field-help">Extragerea este definitivă. Fiecare membru primește un destinatar unic, ales aleatoriu dintre membrii înscriși. Persoanele nu își pot vedea reciproc extragerile.</p>
+        <p class="field-help">Extragerea este definitivă. Fiecare membru primește un destinatar unic. Organizatorii pot stabili o pereche reciprocă, cu acordul acesteia și informarea tuturor participanților; restul sunt repartizați aleatoriu. Rezultatele individuale rămân secrete.</p>
         <p class="field-help">Date confidențiale, vizibile doar organizatorilor. Glisează tabelul orizontal pentru toate detaliile.</p><div class="table-wrap"><table class="admin-table admin-details"><thead><tr><th>Membru / Email</th><th>Wishlist</th><th>Cadouri de evitat</th><th>Data înscrierii</th><th>Cadou pregătit</th><th>Acțiuni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
       </div>
     </section>
