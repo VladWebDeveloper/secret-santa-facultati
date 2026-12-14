@@ -11,6 +11,8 @@ let demo = null;
 let toastTimer;
 let connectionReady = false;
 let authBusy = false;
+// Enable only after custom SMTP and the recovery email template have been configured and tested.
+const AUTO_RECOVERY_EMAIL = false;
 
 function toast(message, error = false) {
   const el = $('notice');
@@ -260,6 +262,15 @@ async function requestPasswordReset(){
   if(!connectionReady||DEMO)throw Error('Recuperarea este disponibilă doar în aplicația reală.');
   const email=cleanEmail($('email').value);
   if(!/^\S+@\S+\.\S+$/.test(email))throw Error('Introdu emailul folosit la înscriere.');
+  if(AUTO_RECOVERY_EMAIL){
+    setText('reset-request-status','Se trimite linkul de resetare…');
+    const {error}=await state.client.auth.resetPasswordForEmail(email,{redirectTo:'https://vladwebdeveloper.github.io/secret-santa-facultati/reset.html'});
+    if(!error){
+      setText('reset-request-status','Dacă adresa este asociată unui cont, vei primi un email de resetare. Verifică și Spam.');
+      return;
+    }
+    // Preserve the organizer-assisted route if email delivery cannot be initiated.
+  }
   setText('reset-request-status','Se înregistrează solicitarea…');
   const {error}=await state.client.rpc('request_santa_password_reset',{p_email:email});
   if(error){setText('reset-request-status','Solicitarea nu a putut fi trimisă. Reîncearcă.');throw error;}
