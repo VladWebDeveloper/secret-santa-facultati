@@ -79,7 +79,9 @@
             <label class="field-label" for="password">Parolă (minimum 8 caractere)</label><input class="field" id="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Creează sau introdu parola ta" />
             <button class="btn btn-dark form-submit" id="create-account" type="button" disabled>Particip prima dată · Creează cont <span>→</span></button>
             <button class="btn btn-outline-dark form-submit" id="send-code" type="button" disabled style="margin-top:10px">Am deja cont · Autentificare <span>→</span></button>
-            <p class="field-help">Folosește un email real și reține parola până la finalul evenimentului. Conturile nu solicită confirmare prin email în această versiune.</p>
+            <button class="btn btn-outline-dark form-submit" id="forgot-password" type="button" disabled style="margin-top:10px">Am uitat parola ↗</button>
+            <p class="field-help">Ai uitat parola? Introdu emailul cu care te-ai înscris și apasă butonul de mai sus. Organizatorul îți va trimite un link de resetare. Verifică și folderul Spam.</p>
+            <p id="reset-request-status" class="field-help" role="status" aria-live="polite"></p>
           </div>
           <form id="profile-form" hidden>
             <label class="field-label" for="full-name">Nume și prenume *</label><input class="field" id="full-name" required minlength="3" maxlength="90" placeholder="Ex. Andreea Popescu" autocomplete="name" />
@@ -110,6 +112,13 @@
       <div id="admin-panel" class="admin-panel" hidden>
         <div class="admin-header"><div><div class="kicker">DOAR ORGANIZATORI</div><h3>Panoul de organizare</h3></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn btn-outline-dark btn-sm" id="export-csv" type="button">Exportă lista CSV</button><span class="admin-chip">ADMIN</span></div></div>
         <div class="admin-controls"><label>Începutul schimbului de cadouri<input class="field" type="datetime-local" id="exchange-at" /></label><label>Finalul schimbului de cadouri<input class="field" type="datetime-local" id="exchange-end-at" /></label><label>Locul întâlnirii<input class="field" type="text" maxlength="220" id="exchange-place" placeholder="Ex. Aula universității" /></label><label class="admin-toggle"><input id="registration-open" type="checkbox" /> Înscrieri deschise</label><button class="btn btn-outline-dark" id="save-settings" type="button">Salvează detaliile</button></div>
+        <div class="admin-controls" id="recovery-admin" style="display:block;margin-bottom:16px">
+          <h4>🔐 Recuperare parole</h4>
+          <p class="field-help">Pentru fiecare solicitare, generează un link temporar și trimite-l numai la emailul înscris. Nu cere niciodată parola participantului.</p>
+          <button class="btn btn-outline-dark btn-sm" type="button" id="refresh-reset-requests">Actualizează solicitările</button>
+          <p id="reset-admin-status" class="field-help" role="status"></p>
+          <div id="reset-admin-rows"></div>
+        </div>
         <div class="admin-summary"><span id="admin-stats">—</span><button id="admin-draw" type="button" class="btn btn-primary">Realizează extragerea ✨</button></div>
         <p class="field-help">Extragerea este definitivă. Fiecare membru primește un destinatar unic, ales aleatoriu dintre membrii înscriși. Persoanele nu își pot vedea reciproc extragerile.</p>
         <p class="field-help">Date confidențiale, vizibile doar organizatorilor. Glisează tabelul orizontal pentru toate detaliile.</p><div class="table-wrap"><table class="admin-table admin-details"><thead><tr><th>Membru / Email</th><th>Wishlist</th><th>Cadouri de evitat</th><th>Data înscrierii</th><th>Cadou pregătit</th><th>Acțiuni</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
@@ -120,6 +129,6 @@
     <section class="closing-cta shell"><span class="closing-star">✳</span><h2>Fii motivul pentru care<br />cineva <em>zâmbește.</em></h2><a href="#inscriere" class="btn btn-dark">Intră în poveste <span>↗</span></a><span class="closing-star right">✳</span></section>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><span class="brand footer-brand"><span class="brand-mark">✳</span><span class="brand-name">SECRET SANTA<span>SENAT ASEM</span></span></span><span>Inițiativă studențească · Senatul Studențesc ASEM · 2026</span><span>~300 MDL · un zâmbet neprețuit</span></div></footer>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=password-recovery-20261214"></script>
 </body>
 </html>

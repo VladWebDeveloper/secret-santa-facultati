@@ -132,6 +132,8 @@ async function load() {
   }
   connectionReady = true;
   render();
+  if(state.isAdmin&&!DEMO) await refreshRecoveryRequests().catch(()=>setText('reset-admin-status','Nu s-au putut încărca solicitările. Apasă Actualizează.'));
+  else $('reset-admin-rows').replaceChildren();
 }
 function render(){
   const s=state.status;
@@ -143,6 +145,7 @@ function render(){
   show('retry-connection',false);
   $('create-account').disabled=!connectionReady||authBusy||!s.registration_open||s.draw_done;
   $('send-code').disabled=!connectionReady||authBusy;
+  $('forgot-password').disabled=!connectionReady||DEMO;
   show('sign-out-unregistered',signedIn&&!state.profile);
   show('event-details',!!(s.exchange_at||s.exchange_place));
   const eventTime=v=>new Intl.DateTimeFormat('ro-MD',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Chisinau'}).format(new Date(v));
@@ -253,6 +256,55 @@ async function authenticate(createAccount = false){
   window.location.hash=state.profile?'cont':'inscriere';
   toast(createAccount?'Cont creat! Completează acum formularul de înscriere. 🎁':'Bine ai revenit!');
 }
+async function requestPasswordReset(){
+  if(!connectionReady||DEMO)throw Error('Recuperarea este disponibilă doar în aplicația reală.');
+  const email=cleanEmail($('email').value);
+  if(!/^\S+@\S+\.\S+$/.test(email))throw Error('Introdu emailul folosit la înscriere.');
+  setText('reset-request-status','Se înregistrează solicitarea…');
+  const {error}=await state.client.rpc('request_santa_password_reset',{p_email:email});
+  if(error){setText('reset-request-status','Solicitarea nu a putut fi trimisă. Reîncearcă.');throw error;}
+  setText('reset-request-status','Dacă emailul este înscris, solicitarea a fost transmisă organizatorului. Vei primi un link de resetare la acea adresă.');
+  toast('Solicitare înregistrată.');
+}
+async function recoveryAction(action,user_id){
+  if(DEMO||!state.isAdmin)throw Error('Acces rezervat organizatorilor.');
+  const {data,error}=await state.client.functions.invoke('santa-password-recovery',{body:{action,user_id}});
+  if(error)throw Error('Operațiunea nu a putut fi efectuată. Verifică sesiunea și reîncearcă.');
+  if(data?.error)throw Error(data.error);
+  return data;
+}
+async function refreshRecoveryRequests(){
+  if(!state.isAdmin||DEMO)return;
+  const adminId=state.user?.id;
+  const data=await recoveryAction('list');
+  if(!state.isAdmin||state.user?.id!==adminId)return;
+  const list=data?.requests||[];
+  setText('reset-admin-status',list.length?list.length+' solicitări în așteptare.':'Nicio solicitare în așteptare.');
+  const rows=$('reset-admin-rows');rows.replaceChildren();
+  list.forEach(item=>{
+    const row=document.createElement('div');row.style.cssText='padding:12px 0;border-bottom:1px solid #ddd;display:flex;flex-direction:column;gap:8px';
+    const title=document.createElement('strong');title.textContent=item.participants?.full_name||'Participant';
+    const detail=document.createElement('small');detail.textContent=(item.participants?.email||'')+' · '+formatDateTime(item.requested_at);
+    const generate=document.createElement('button');generate.type='button';generate.className='btn btn-outline-dark btn-sm';generate.textContent='Generează link de resetare';
+    const result=document.createElement('div');result.hidden=true;
+    generate.addEventListener('click',()=>safe(async()=>{
+      const link=await recoveryAction('generate',item.user_id);
+      if(!state.isAdmin||state.user?.id!==adminId)return;
+      result.replaceChildren();result.hidden=false;
+      const instruction=document.createElement('p');instruction.className='field-help';instruction.textContent='Linkul permite accesul la resetarea parolei. Trimite-l exclusiv la adresa indicată. Nu îl distribui în grupuri.';
+      const mail=document.createElement('a');mail.className='btn btn-dark btn-sm';mail.textContent='Deschide emailul de resetare';
+      const subject='Secret Santa ASEM – Resetarea parolei';
+      const body='Bună!\n\nAi solicitat resetarea parolei Secret Santa. Deschide linkul de mai jos și setează o parolă nouă:\n'+link.url+'\n\nLinkul este temporar și de unică folosință. Dacă nu ai cerut resetarea, ignoră mesajul.';
+      mail.href='mailto:'+encodeURIComponent(link.email)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      const copy=document.createElement('button');copy.type='button';copy.className='btn btn-outline-dark btn-sm';copy.textContent='Copiază linkul';
+      copy.addEventListener('click',()=>safe(async()=>{await navigator.clipboard.writeText(link.url);toast('Link copiat. Trimite-l doar participantului.');},copy));
+      const done=document.createElement('button');done.type='button';done.className='btn btn-outline-dark btn-sm';done.textContent='Marchează emailul ca trimis';
+      done.addEventListener('click',()=>safe(async()=>{if(!window.confirm('Confirmi că ai trimis emailul participantului?'))return;await recoveryAction('sent',item.user_id);await refreshRecoveryRequests();},done));
+      const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap';controls.append(mail,copy,done);result.append(instruction,controls);
+    },generate));
+    row.append(title,detail,generate,result);rows.append(row);
+  });
+}
 async function claimAdmin(){
   if(!state.user) throw Error('Autentifică-te înainte de activarea rolului.');
   const code=$('organizer-code').value.trim();
@@ -344,6 +396,8 @@ function attach(){
   $('send-code').addEventListener('click',()=>runAuth(false));
   $('create-account').addEventListener('click',()=>runAuth(true));
   ['email','password'].forEach(id=>$(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();runAuth(false);}}));
+  $('forgot-password').addEventListener('click',()=>safe(requestPasswordReset,$('forgot-password')));
+  $('refresh-reset-requests').addEventListener('click',()=>safe(refreshRecoveryRequests,$('refresh-reset-requests')));
   $('retry-connection').addEventListener('click',()=>window.location.reload());
   $('sign-out-unregistered').addEventListener('click',()=>safe(signOut,$('sign-out-unregistered')));
   $('claim-admin').addEventListener('click',()=>safe(claimAdmin,$('claim-admin')));

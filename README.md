@@ -51,7 +51,7 @@ Extragerea este executată **atomic în PostgreSQL**, nu separat în fiecare bro
 
 ### Limitare importantă: verificarea emailului
 
-Pentru ca înscrierea să funcționeze fără furnizor SMTP plătit/configurat, **Confirm email este dezactivat**. Prin urmare, utilizatorii trebuie să își amintească parola, iar posesia adresei de email **nu este verificată**. Organizatorul trebuie să verifice înscrierile înainte de extragere și să elimine intrările nevalide. Pentru evenimente instituționale mari se recomandă ulterior SMTP propriu + confirmare email sau login instituțional.
+Pentru ca înscrierea să funcționeze fără furnizor SMTP plătit/configurat, **Confirm email este dezactivat**. Posesia adresei de email **nu este verificată la înscriere**. Recuperarea parolei este asistată de organizator: participantul solicită resetarea cu emailul înscris, administratorul generează un link Supabase temporar și îl trimite exclusiv la adresa contului. Trimiterea emailului este manuală, până la configurarea unui furnizor SMTP. Organizatorul trebuie să verifice înscrierile înainte de extragere și să elimine intrările nevalide. Pentru evenimente instituționale mari se recomandă ulterior SMTP propriu + confirmare email sau login instituțional.
 
 ## Instalație și mentenanță
 
